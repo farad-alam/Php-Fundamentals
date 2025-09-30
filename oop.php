@@ -54,11 +54,59 @@ class Admin extends User {
 
 $personAdmin = new Admin("Farad", "email@gmail.com","Admin");
 
-$personAdmin->getAdminInfo()
+$personAdmin->getAdminInfo();
 
 
 
+// Solution 3:
+// 🔹 Problem 3: Abstract Class & Polymorphism
 
+// Task:
+// Create an abstract class PaymentGateway with:
+
+// Abstract method: processPayment($amount)
+
+// Then create 2 child classes:
+
+// PayPalGateway → prints "Processing $amount via PayPal"
+
+// StripeGateway → prints "Processing $amount via Stripe"
+
+// Write code that takes a PaymentGateway object and calls processPayment().
+
+// 👉 Concepts practiced: abstract class, abstract method, polymorphism.
+
+
+abstract class PaymentGateway{
+
+    abstract function processPayment($amount);
+}
+
+class PayPalGateway extends PaymentGateway{
+    function processPayment($amount){
+        echo "Processing {$amount} via PayPal";
+    }
+
+}
+
+class StripeGateway extends PaymentGateway{
+    function processPayment($amount){
+        echo "Processing {$amount} via Stripe";
+    }
+
+}
+
+
+function makePayment(PaymentGateway $getway, $amount){
+    return $getway->processPayment($amount);
+}
+
+
+$payPal = new PayPalGateway();
+$stripe = new StripeGateway();
+
+makePayment($payPal, 50);
+makePayment($stripe, 50);
 
 
 ?>
